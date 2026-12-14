@@ -23,9 +23,9 @@ export function ActivityFeed() {
     };
 
     return (
-        <Card>
+        <Card className="flex-1 flex flex-col">
             <CardHeader>
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                     <div>
                         <CardTitle className="flex items-center gap-2">
                             <Activity className="h-5 w-5 text-primary" />
@@ -33,16 +33,21 @@ export function ActivityFeed() {
                         </CardTitle>
                         <CardDescription>Latest simulated operational events</CardDescription>
                     </div>
+                    {events && events.length > 0 && (
+                        <span className="rounded-full border border-border bg-slate-50 px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-600 shrink-0">
+                            {events.length}
+                        </span>
+                    )}
                 </div>
             </CardHeader>
-            <CardContent>
+            <CardContent className="flex-1">
                 {isLoading && <div className="text-sm text-slate-500 py-3 text-center">Loading activity...</div>}
                 {error && <div className="text-sm text-red-500 py-3 text-center">Failed to load activity</div>}
                 {!isLoading && !error && (!events || events.length === 0) && (
                     <div className="text-sm text-slate-500 py-3 text-center">No recent activity.</div>
                 )}
                 {!isLoading && !error && events && (
-                    <div className="space-y-3">
+                    <div className="space-y-3 max-h-[420px] overflow-y-auto pr-1">
                         {events.map((event) => (
                             <div key={event.id} className="flex gap-3 relative pb-3 last:pb-0">
                                 <div className="mt-0.5 shrink-0 bg-slate-100 p-1.5 rounded-full z-10 border border-white">
@@ -53,7 +58,16 @@ export function ActivityFeed() {
 
                                 <div>
                                     <div className="text-sm font-medium text-slate-800">{event.message}</div>
-                                    <div className="text-xs text-muted-foreground mt-0.5">{formatTime(event.timestamp)}</div>
+                                    <div className="text-xs text-muted-foreground mt-0.5 flex items-center gap-2">
+                                        <span>{formatTime(event.timestamp)}</span>
+                                        <span>·</span>
+                                        <span>{event.actor}</span>
+                                        {event.sectionId && (
+                                            <span className="font-mono text-[11px] bg-slate-100 px-1.5 py-0.2 rounded text-slate-600">
+                                                {event.sectionId}
+                                            </span>
+                                        )}
+                                    </div>
                                 </div>
                             </div>
                         ))}

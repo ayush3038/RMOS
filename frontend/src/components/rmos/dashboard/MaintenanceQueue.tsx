@@ -20,18 +20,27 @@ export function MaintenanceQueue() {
     const [selectedTask, setSelectedTask] = useState<MaintenanceTask | null>(null);
 
     return (
-        <Card className="col-span-full">
-            <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                    <ListTodo className="h-5 w-5 text-primary" />
-                    Maintenance Priority Queue
-                </CardTitle>
-                <CardDescription>Filtered operational tasks pending scheduling or currently active.</CardDescription>
+        <Card className="col-span-full h-full flex flex-col">
+            <CardHeader className="pb-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <CardTitle className="flex items-center gap-2">
+                            <ListTodo className="h-5 w-5 text-primary" />
+                            Maintenance Priority Queue
+                        </CardTitle>
+                        <CardDescription>Filtered operational tasks pending scheduling or currently active.</CardDescription>
+                    </div>
+                    {tasks && tasks.length > 0 && (
+                        <Badge variant="outline" className="font-mono text-xs text-slate-600">
+                            {tasks.length} tasks
+                        </Badge>
+                    )}
+                </div>
             </CardHeader>
-            <CardContent>
-                <div className="rounded-md border overflow-x-auto relative">
+            <CardContent className="flex-1 flex flex-col justify-between gap-3">
+                <div className="rounded-md border overflow-x-auto max-h-[860px] overflow-y-auto relative">
                     <Table>
-                        <TableHeader>
+                        <TableHeader className="sticky top-0 z-10 bg-slate-50 shadow-[0_1px_0_0_rgba(220,226,232,1)]">
                             <TableRow className="bg-slate-50">
                                 <TableHead className="w-[100px]">Task ID</TableHead>
                                 <TableHead>Department</TableHead>
@@ -96,6 +105,17 @@ export function MaintenanceQueue() {
                         </TableBody>
                     </Table>
                 </div>
+                {tasks && tasks.length > 0 && (
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground pt-1 border-t">
+                        <span>
+                            Showing {tasks.length} prioritized work orders · Click any row for dependencies &amp; source details
+                        </span>
+                        <span className="font-mono">
+                            {tasks.filter((t) => t.criticality === "critical").length} critical ·{" "}
+                            {tasks.filter((t) => t.status === "in-progress").length} in progress
+                        </span>
+                    </div>
+                )}
             </CardContent>
 
             <Sheet open={!!selectedTask} onOpenChange={(open) => !open && setSelectedTask(null)}>

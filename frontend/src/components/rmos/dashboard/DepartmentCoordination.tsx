@@ -50,7 +50,7 @@ export function DepartmentCoordination({ onNavigate }: DepartmentCoordinationPro
         () =>
             all
                 .filter((request) => (section === "all" ? request.sectionId === busiest : request.sectionId === section))
-                .slice(0, 6),
+                .slice(0, 16),
         [all, section, busiest]
     );
 
@@ -78,7 +78,7 @@ export function DepartmentCoordination({ onNavigate }: DepartmentCoordinationPro
     const pending = all.filter((request) => request.status === "proposed").length;
 
     return (
-        <Card>
+        <Card className="h-full flex flex-col">
             <CardHeader>
                 <div className="flex items-center justify-between gap-2">
                     <div>
@@ -93,7 +93,7 @@ export function DepartmentCoordination({ onNavigate }: DepartmentCoordinationPro
                     </Badge>
                 </div>
             </CardHeader>
-            <CardContent>
+            <CardContent className="flex-1">
                 <div className="space-y-4">
                     <div className="flex items-center justify-between gap-2 flex-wrap">
                         <h4 className="text-sm font-semibold text-slate-500 uppercase tracking-wider">

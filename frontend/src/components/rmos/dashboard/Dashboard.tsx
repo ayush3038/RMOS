@@ -46,7 +46,7 @@ export function Dashboard({ onNavigate }: DashboardProps) {
     );
 
     return (
-        <div className="flex flex-col gap-4 relative pb-6">
+        <div className="flex flex-col gap-3 relative pb-6">
             <PageHeader
                 title="Railway Maintenance Operations"
                 description="AI-assisted maintenance planning, coordination and block optimization."
@@ -57,20 +57,20 @@ export function Dashboard({ onNavigate }: DashboardProps) {
 
             <DashboardKpis onNavigate={onNavigate} />
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-                <div className="lg:col-span-2">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 items-stretch">
+                <div className="lg:col-span-2 flex flex-col">
                     <CorridorOverview onNavigate={onNavigate} />
                 </div>
-                <div className="lg:col-span-1">
+                <div className="lg:col-span-1 flex flex-col">
                     <DepartmentCoordination onNavigate={onNavigate} />
                 </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
-                <div className="lg:col-span-3">
+            <div className="grid grid-cols-1 lg:grid-cols-4 gap-3 items-stretch">
+                <div className="lg:col-span-3 flex flex-col">
                     <MaintenanceQueue />
                 </div>
-                <div className="lg:col-span-1 space-y-4">
+                <div className="lg:col-span-1 flex flex-col gap-3">
                     <ConflictPanel />
                     <ActivityFeed />
                 </div>

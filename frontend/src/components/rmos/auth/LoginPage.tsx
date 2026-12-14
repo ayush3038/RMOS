@@ -81,7 +81,7 @@ export function LoginPage() {
                 On short viewports the page simply grows and scrolls.
             */}
             <main className="flex flex-1 flex-col items-center px-4 py-8 sm:py-12">
-                <div className="my-auto w-full max-w-md">
+                <div className="my-auto w-full max-w-md rmos-fade-up">
                     <div className="mb-6 text-center">
                         <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">Sign in</h1>
                         <p className="mt-2 text-sm text-slate-300">

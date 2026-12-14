@@ -165,7 +165,7 @@ const TASK_NOTES = [
 
 const taskCounter: Record<string, number> = {};
 
-export const DEMO_TASKS: MaintenanceTask[] = Array.from({ length: 48 }, (_, index) => {
+export const DEMO_TASKS: MaintenanceTask[] = Array.from({ length: 56 }, (_, index) => {
     const department = pick(DEPARTMENTS, index + (index % 5));
     const prefix = TASK_PREFIX[department];
     taskCounter[prefix] = (taskCounter[prefix] ?? 100) + 1;
@@ -270,8 +270,10 @@ const REQUEST_STATUSES: DepartmentRequest["status"][] = [
 
 const REVIEWERS = ["A. Menon (DMM)", "R. Kulkarni (Sr.DSTE)", "S. Iyer (DOM)", "P. Sharma (DME)"];
 
+const BUSY_HUB_SECTIONS = ["A12", "B05", "C19", "A11", "B02", "C22"];
+
 export const DEMO_DEPARTMENT_REQUESTS: DepartmentRequest[] = Array.from(
-    { length: 24 },
+    { length: 72 },
     (_, index) => {
         const department = pick(DEPARTMENTS, index * 2);
         const startHour = 1 + (index % 5);
@@ -280,12 +282,18 @@ export const DEMO_DEPARTMENT_REQUESTS: DepartmentRequest[] = Array.from(
         const start = new Date(2026, 0, 1, startHour, startMinute);
         const end = new Date(start.getTime() + durationMinutes * MIN);
         const requestedDate = ymd(new Date(NOW + ((index % 10) - 3) * DAY));
+        const sectionId =
+            index < 18
+                ? "A12"
+                : index < 38
+                  ? pick(BUSY_HUB_SECTIONS, index)
+                  : pick(SECTION_IDS, index * 5 + 2);
 
         return {
             id: `req-${index + 1}`,
             department,
             activity: pick(REQUEST_ACTIVITIES[department], index),
-            sectionId: pick(SECTION_IDS, index * 5 + 2),
+            sectionId,
             requestedWindowStart: hhmm(start),
             requestedWindowEnd: hhmm(end),
             requestedDate,
@@ -442,6 +450,39 @@ const CONFLICT_SEEDS: Array<Omit<Conflict, "id" | "detectedAt" | "sourceSystem" 
         ruleId: "RULE-BLK-012",
         sectionIds: ["C23"],
         affectedTrains: 1
+    },
+    {
+        category: "Block Conflict",
+        severity: "medium",
+        status: "open",
+        title: "Adjacent yard shunting overlap on Line W2",
+        description: "Yard point inspection on A14 overlaps with scheduled freight rake marshalling.",
+        recommendedAction: "Shift yard inspection to 03:30-05:00 post-marshalling.",
+        ruleId: "RULE-BLK-009",
+        sectionIds: ["A14"],
+        affectedTrains: 2
+    },
+    {
+        category: "Train Conflict",
+        severity: "high",
+        status: "open",
+        title: "Suburban EMU headway compressed near C18",
+        description: "Restricted speed order on C19 compresses morning peak EMU headway on C18.",
+        recommendedAction: "Hold non-essential freight movements until 10:30.",
+        ruleId: "RULE-TRN-014",
+        sectionIds: ["C18", "C19"],
+        affectedTrains: 7
+    },
+    {
+        category: "Safety Conflict",
+        severity: "critical",
+        status: "open",
+        title: "OHE isolation boundary unconfirmed on B02",
+        description: "Traction isolation permit boundary for TRC-105 is missing adjacent section sign-off.",
+        recommendedAction: "Obtain Traction Power Controller isolation confirmation before block.",
+        ruleId: "RULE-SAF-007",
+        sectionIds: ["B02"],
+        affectedTrains: 3
     }
 ];
 
@@ -748,7 +789,7 @@ const EVENT_ACTORS = [
     "RMOS Scheduler"
 ];
 
-export const DEMO_EVENTS: OperationalEvent[] = Array.from({ length: 36 }, (_, index) => {
+export const DEMO_EVENTS: OperationalEvent[] = Array.from({ length: 64 }, (_, index) => {
     const type = pick(EVENT_TYPES, index);
     const template = pick(EVENT_TEMPLATES[type], index);
     const message = template

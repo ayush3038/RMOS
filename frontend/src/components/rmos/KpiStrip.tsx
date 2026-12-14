@@ -91,7 +91,8 @@ export function KpiStrip({ items, className, onNavigate }: KpiStripProps) {
                             key={`${item.label}-${index}`}
                             type="button"
                             onClick={() => onNavigate(item.page as string)}
-                            className={cn(CARD_BASE_CLASS, CARD_INTERACTIVE_CLASS)}
+                            style={{ animationDelay: `${Math.min(index, 9) * 35}ms` }}
+                            className={cn(CARD_BASE_CLASS, CARD_INTERACTIVE_CLASS, "rmos-fade-up rmos-card-interactive")}
                         >
                             {content}
                         </button>
@@ -101,7 +102,8 @@ export function KpiStrip({ items, className, onNavigate }: KpiStripProps) {
                 return (
                     <div
                         key={`${item.label}-${index}`}
-                        className={CARD_BASE_CLASS}
+                        style={{ animationDelay: `${Math.min(index, 9) * 35}ms` }}
+                        className={cn(CARD_BASE_CLASS, "rmos-fade-up rmos-card-interactive")}
                     >
                         {content}
                     </div>

@@ -15,7 +15,7 @@ export function ConflictPanel() {
     return (
         <Card className="border-red-100">
             <CardHeader className="bg-red-50/50 pb-3">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                     <div>
                         <CardTitle className="flex items-center gap-2 text-red-700">
                             <ShieldAlert className="h-5 w-5" />
@@ -23,6 +23,11 @@ export function ConflictPanel() {
                         </CardTitle>
                         <CardDescription className="text-red-900/60">Automated conflict detection rules triggered</CardDescription>
                     </div>
+                    {conflicts && conflicts.length > 0 && (
+                        <span className="rounded-full border border-red-200 bg-white px-2 py-0.5 font-mono text-[11px] font-semibold text-red-700 shrink-0">
+                            {conflicts.length}
+                        </span>
+                    )}
                 </div>
             </CardHeader>
             <CardContent>
@@ -32,9 +37,9 @@ export function ConflictPanel() {
                     <div className="text-sm text-emerald-600 py-3 text-center">No active conflicts detected.</div>
                 )}
                 {!isLoading && !error && conflicts && conflicts.length > 0 && (
-                    <div className="space-y-3">
+                    <div className="space-y-3 max-h-[380px] overflow-y-auto pr-1">
                         {conflicts.map((conflict) => (
-                            <div key={conflict.id} className="p-3 border border-red-100 rounded-lg bg-white shadow-sm space-y-2">
+                            <div key={conflict.id} className="p-3 border border-red-100 rounded-lg bg-white shadow-sm space-y-2 transition-all duration-150 hover:border-red-200 hover:shadow-md">
                                 <div className="flex items-start justify-between">
                                     <div className="flex items-center gap-2">
                                         <StatusChip

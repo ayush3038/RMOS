@@ -51,7 +51,7 @@ export function AppShell({ children, activePage, onNavigate }: AppShellProps) {
             <div className="flex-1 flex flex-col min-w-0 h-screen">
                 <Topbar onOpenSidebar={() => setSidebarOpen(true)} activePage={activePage} onNavigate={onNavigate} />
                 <main ref={mainRef} className="flex-1 overflow-y-auto px-3 py-3.5 sm:px-4 sm:py-4 md:px-6 md:py-5">
-                    <div className="max-w-[1480px] mx-auto min-h-full">
+                    <div key={activePage} className="max-w-[1480px] mx-auto min-h-full rmos-panel-in">
                         {children}
                     </div>
                 </main>
